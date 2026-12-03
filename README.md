@@ -1,139 +1,52 @@
-# Django-mysite - Appli de sondages
+# Django-mysite
 
-Développé avec le Framework Django, c'est le tutoriel officiel avec quelques ajout
-
-## Sommaire
-
-- [Fonctionnalités](#fonctionnalités)
-- [Technologies Utilisées](#technologies-utilisées)
-- [Structure du projet](#structure-du-projet)
-- [Architecture du code](#architecture-du-code)
-- [Installation et utilisation](#installation-et-utilisation)
-- [Tests](#tests)
-  
+Application de sondages développée à partir du tutoriel Django. La branche `main` ajoute au vote un formulaire de création, des fréquences par choix et une page de statistiques.
 
 ## Fonctionnalités
 
-#### Partie Utilisateur:
-- **Liste de sondages**: la liste des sondages récents avec la date de publication
-- **Vote**: Formulaire de vote avec choix radio
-- **Résultats**: Affichage des résultats après vote avec le nombre de votes
-- **Frequences**: Visualisation des résultats en pourcentage
-- **Tous les sondages**: Tous les sondages
-- **Statistiques**: Statistiques globales (choix, votes, moyenne,...)
+- Consulter les sondages récents ou la liste complète, voter et voir les résultats en nombre de votes ou en pourcentage.
+- Consulter les statistiques globales sur les sondages, les choix et les votes.
+- Créer un sondage après connexion, avec jusqu’à cinq choix facultatifs.
+- Supprimer un sondage si l’on en est l’auteur ou si l’on est superutilisateur ; administrer les données via Django Admin.
 
-#### Partie Administration:
-- **Interface admin Django**: Gestion CRUD des sondages
-- **Création de sondage**: formulaire d'ajout d'un sondages avec jusqu'a 5 choix
-- **Gestion des utilisateurs**: création, activation/desactivation de compte
-- **Authentification**: Connexion/deconnexion + restriction pour la création de sondage
- 
-## Technologies Utilisées
+## Technologies et structure
 
-- **Python 3.14** & **Django 5.2**
-- **Bootstrap 5** : Interface responsive avec composants (cards, navbar, badges)
-- **CSS personnalisé** : fichier `style.css` pour personnalisation
-- **SQLite** : base de données par défaut fournie par Django
+Python, Django 5.2.11, SQLite et Bootstrap 5. Le projet utilise aussi Django Debug Toolbar en développement.
 
-## Structure du projet
+| Dossier | Rôle |
+| --- | --- |
+| `mysite/` | Configuration Django et routes principales |
+| `polls/` | Modèles `Question` et `Choice`, formulaire, vues, gabarits et tests |
+| `templates/` | Gabarits communs et connexion |
+| [`mysite/ComptesRendus/`](mysite/ComptesRendus/) | Comptes rendus des exercices |
 
-```text
-DjangoTest/
-├── mysite/
-│   └── ComptesRendus                # Compte rendu des exercices
-|   |   ├── Exercice1et2.md
-│   │   └── Exercice3et4.md
-│   ├── settings.py                  # Configuration du projet
-│   ├── urls.py                      # Routes principales
-│   ├── wsgi.py
-│   └── asgi.py
-├── polls/
-│   ├── static/
-│   │   └── polls/
-│   │       ├── css/
-│   │       │   └── style.css        # CSS personnalisé
-│   │       └── images/              # Images du site
-│   ├── templates/
-│   │   └── polls/
-│   │       ├── index.html           # Page d'accueil
-│   │       ├── detail.html          # Page de vote
-│   │       ├── results.html         # Page de résultats
-│   │       ├── all.html             # Tous les sondages
-│   │       ├── frequency.html       # Fréquences et pourcentages
-│   │       ├── statistics.html      # Tableau de bord statistiques
-│   │       └── add.html             # Formulaire d'ajout
-│   ├── admin.py                     # Configuration de l'interface admin
-│   ├── forms.py                     # Formulaire de création de sondage
-│   ├── models.py                    # Modèles Question et Choice
-│   ├── tests.py                     # Tests 
-│   ├── urls.py                      # Routes de l'application
-│   └── views.py                     # Vues
-├── templates/
-│   ├── base.html                    # Gabarit parent
-│   └── registration/
-│       └── login.html               # Page de connexion
-├── requirements.txt                 # Les librairies utilisées
-├── manage.py
-└── README.md
-``` 
+## Installation et lancement
 
-## Architecture du code
-
-Le code est structuré selon le pattern MVT (Modèle - Vue - Template) de Django :
-1. **models.py** : Définit les modèles Question et Choice avec leurs méthodes métier
-2. **views.py**: ensemble de vues Django
-3. **forms.py**: basé sur ModelForm avec 5 choix optionnelles
-4. **admin.py**: `QuestionAdmin`et `ChoiceAdmin`
-
-## Installation et Utilisation
-
-1. Cloner le projet
 ```bash
 git clone https://github.com/john7440/Django-mysite.git
 cd Django-mysite
+python -m venv .venv
 ```
 
-2. Créer et activer un environnement virtuel
+Activer avec `./.venv/Scripts/Activate.ps1` sous PowerShell ou `source .venv/bin/activate` sous Linux/macOS, puis :
+
 ```bash
-python -m venv .venv
-source .venv/Scripts/activate  # Windows/Git Bash
-```
-3. Installer les dépendances:
-```bash
-pip install -r requirements.txt
-```
-4. appliquer les migrations:
-```bash
+python -m pip install -r requirements.txt
 python manage.py migrate
-```
-5. Créer un super-utilisateur:
-```bash
 python manage.py createsuperuser
-```
-7. Lancer le serveur:
-```bash
 python manage.py runserver
 ```
-7. Acceder à l'application:
-- Site: http://127.0.0.1:8000/polls/
-- admin: http://127.0.0.1:8000/admin/
+
+Les sondages sont à <http://127.0.0.1:8000/polls/> et l’administration à <http://127.0.0.1:8000/admin/>. La base locale doit contenir au moins une question avec des choix pour tester le vote.
 
 ## Tests
-Les tests automatisés:
+
 ```bash
-# Lancer tous les tests
 python manage.py test polls
 ```
-Les tests vérifient:
-- l'affichage correct du formulaire
-- la création d'une question sans choix
-- la création avec choix
-- le rejet d'un formulaire non valide
-- l'initialisation des votes à 0
-- l'authentification
-- l'incrémentation des votes
-- plusieurs redirections
-- la validité des statistiques
 
-### Licence
-Projet réalisé à des fins pédagogiques dans le cadre d'une formation en développement web.
+Les scénarios couvrent notamment la création de questions, l’authentification, les votes, les redirections et les statistiques.
+
+## Autres branches
+
+`01-ex-API` et `02-ex-API-with-Angular` contiennent les exercices API. Le dossier `frontend/` est présent sur la seconde branche, pas sur `main`.
